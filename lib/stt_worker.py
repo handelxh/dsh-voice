@@ -14,7 +14,10 @@ import wave
 import numpy as np
 
 TARGET_RATE = 16000
-INITIAL_PROMPT = "以下是普通话的句子，使用简体中文和标点符号。"
+INITIAL_PROMPTS = {
+    "zh": "以下是普通话的句子，使用简体中文和标点符号。",
+    "en": "The following is an English sentence with punctuation.",
+}
 
 
 def load_wav(path):
@@ -72,14 +75,23 @@ def main() -> int:
                 emit({"id": request_id, "pong": True})
                 continue
             audio = load_wav(str(request["wav"]))
+            requested = request.get("language")
+            request_language = requested if isinstance(requested, str) and requested not in ("", "auto") else None
             segments, info = model.transcribe(
                 audio,
-                language=language,
+                language=request_language,
                 vad_filter=True,
                 beam_size=5,
-                initial_prompt=INITIAL_PROMPT,
+                initial_prompt=INITIAL_PROMPTS.get(request_language),
             )
             text = "".join(segment.text.strip() for segment in segments if segment.text.strip())
+            if str(info.language).startswith("zh") and text:
+                try:
+                    import zhconv
+
+                    text = zhconv.convert(text, "zh-cn")
+                except Exception:
+                    pass
             emit(
                 {
                     "id": request_id,
