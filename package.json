@@ -1,0 +1,53 @@
+{
+  "name": "@handelxh/dsh-voice",
+  "version": "0.1.0",
+  "description": "Voice input and speech playback for DeepSeek Harness: record with a local Whisper model and read assistant replies aloud with the Windows Chinese voice.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "voice",
+    "speech-to-text",
+    "whisper",
+    "tts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handelxh/dsh-voice.git"
+  },
+  "homepage": "https://github.com/handelxh/dsh-voice#readme",
+  "bugs": {
+    "url": "https://github.com/handelxh/dsh-voice/issues"
+  },
+  "author": "handelxh"
+}

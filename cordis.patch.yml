@@ -1,0 +1,4 @@
+# dsh-voice: microphone dictation and read-aloud for the Web client.
+- insert:
+    - id: dsh-voice
+      name: "@handelxh/dsh-voice"
