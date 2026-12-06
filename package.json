@@ -1,6 +1,6 @@
 {
   "name": "@handelxh/dsh-voice",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Voice input and speech playback for DeepSeek Harness: record with a local Whisper model and read assistant replies aloud with the Windows Chinese voice.",
   "type": "module",
   "main": "./lib/index.js",
